@@ -1,22 +1,50 @@
+# File konfigurasi pubspec.yaml untuk project Flutter
+# Berisi metadata project dan dependencies
+
+# Nama aplikasi, harus menggunakan format lowercase dengan underscore
 name: game_store_app
+
+# Deskripsi aplikasi untuk dokumentasi
 description: A Flutter game store application
 
+# Menentukan tidak mempublish aplikasi ke pub.dev
 publish_to: 'none'
 
+# Versi aplikasi dalam format major.minor.patch+build
 version: 1.0.0+1
 
+# Environment yang dibutuhkan untuk menjalankan project
 environment:
-  sdk: '>=2.18.0 <3.0.0'
+  sdk: '>=2.18.0 <3.0.0'  # Minimal Dart SDK 2.18, maksimal sebelum 3.0.0
 
+# Dependencies yang diperlukan aplikasi untuk berjalan
 dependencies:
   flutter:
-    sdk: flutter
-  url_launcher: ^6.1.0
+    sdk: flutter  # Flutter SDK dependency
+  url_launcher: ^6.1.0  # Package untuk membuka URL external (Modul 4)
 
+# Dependencies yang hanya digunakan dalam development
 dev_dependencies:
   flutter_test:
-    sdk: flutter
-  flutter_lints: ^2.0.0
+    sdk: flutter  # Framework testing untuk Flutter
+  flutter_lints: ^2.0.0  # Package untuk analisis code dan best practices
 
+# Konfigurasi spesifik Flutter
 flutter:
-  uses-material-design: true
+  uses-material-design: true  # Mengaktifkan material design icons dan themes
+
+# Catatan tentang dependencies:
+# - flutter: core framework Flutter
+# - url_launcher: digunakan untuk membuka link store game di browser
+# - flutter_test: untuk unit testing dan widget testing
+# - flutter_lints: membantu maintain code quality dengan linting rules
+
+# Untuk pengembangan selanjutnya:
+# - Dapat ditambahkan assets section jika perlu custom images/fonts
+# - Dapat ditambahkan package lain seperti http untuk API calls
+# - Dapat ditambahkan state management package seperti provider atau bloc
+# - Dapat menambahkan custom fonts di section fonts
+
+# Format version pada dependencies:
+# ^6.1.0 berarti compatible dengan versi 6.1.0 hingga <7.0.0
+# Format ini mengikuti semantic versioning

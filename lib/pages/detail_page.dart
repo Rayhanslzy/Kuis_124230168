@@ -2,16 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/game_store.dart';
 
+// Halaman DetailPage untuk menampilkan informasi lengkap tentang game
+// Menggunakan StatelessWidget karena data diterima via constructor dan tidak berubah
 class DetailPage extends StatelessWidget {
+  // Properti untuk menyimpan data game yang diterima dari halaman sebelumnya
   final GameStore game;
 
+  // Constructor dengan required parameter game
+  // Data game harus disediakan saat membuat instance DetailPage
   const DetailPage({Key? key, required this.game}) : super(key: key);
 
-  // Fungsi untuk launch URL (Modul 4 - Launch Url)
+  // Fungsi untuk membuka URL store game di browser external
+  // Mengimplementasikan konsep url_launcher dari Modul 4
   Future<void> _launchURL(String url) async {
+    // Cek apakah URL dapat dibuka
     if (await canLaunch(url)) {
+      // Buka URL di browser external
       await launch(url);
     } else {
+      // Throw error jika URL tidak dapat dibuka
       throw 'Could not launch $url';
     }
   }
@@ -19,30 +28,40 @@ class DetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Background color light grey untuk kontras yang baik
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
+        // Judul appBar menampilkan nama game
         title: Text(game.name),
-        backgroundColor: Colors.blue[800],
+        // Warna background appBar
+        backgroundColor: const Color.fromARGB(255, 195, 0, 255),
+        // Warna teks dan icon di appBar
         foregroundColor: Colors.white,
         actions: [
+          // Tombol shopping cart di appBar untuk akses cepat ke store
           IconButton(
-            icon: const Icon(Icons.shopping_cart),
+            icon: const Icon(Icons.bookmark_add),
             onPressed: () => _launchURL(game.linkStore),
           ),
         ],
       ),
+      // SingleChildScrollView untuk membuat konten dapat di-scroll
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Carousel Images
+            // Section untuk menampilkan carousel gambar game
             SizedBox(
-              height: 250,
+              height: 250, // Fixed height untuk carousel
               child: PageView.builder(
+                // Jumlah gambar berdasarkan data game
                 itemCount: game.imageUrls.length,
                 itemBuilder: (context, index) {
                   return Image.network(
+                    // Load gambar dari URL
                     game.imageUrls[index],
+                    // Cover mode untuk mengisi container
                     fit: BoxFit.cover,
+                    // Error builder untuk handle ketika gambar gagal load
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
                         color: Colors.grey[300],
@@ -54,16 +73,17 @@ class DetailPage extends StatelessWidget {
               ),
             ),
             
-            // Content
+            // Section content utama
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20), // Padding konsisten
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start, // Rata kiri
                 children: [
-                  // Title Section
+                  // Section untuk title dan harga
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween, // Sejajar kiri-kanan
                     children: [
+                      // Expanded untuk membuat text title flexible
                       Expanded(
                         child: Text(
                           game.name,
@@ -73,59 +93,62 @@ class DetailPage extends StatelessWidget {
                           ),
                         ),
                       ),
+                      // Text harga dengan style khusus
                       Text(
                         game.price,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Colors.green[700],
+                          color: Colors.green[700], // Warna hijau untuk harga
                         ),
                       ),
                     ],
                   ),
                   
+                  // Spacer antara section
                   const SizedBox(height: 16),
                   
-                  // Release Date
+                  // Section untuk tanggal rilis
                   Row(
                     children: [
-                      const Icon(Icons.calendar_today, size: 16),
-                      const SizedBox(width: 8),
+                      const Icon(Icons.calendar_today, size: 16), // Icon kalender
+                      const SizedBox(width: 8), // Spacer horizontal
                       Text(
-                        'Released: ${game.releaseDate}',
-                        style: TextStyle(color: Colors.grey[600]),
+                        'Released: ${game.releaseDate}', // Text dengan data dinamis
+                        style: TextStyle(color: Colors.grey[600]), // Warna secondary
                       ),
                     ],
                   ),
                   
                   const SizedBox(height: 16),
                   
-                  // Rating Section
+                  // Section untuk rating dan review
                   Row(
                     children: [
+                      // Container untuk badge rating
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: Colors.amber[50],
-                          borderRadius: BorderRadius.circular(20),
+                          color: Colors.amber[50], // Background color subtle
+                          borderRadius: BorderRadius.circular(20), // Rounded corners
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.star, color: Colors.amber[600], size: 16),
-                            const SizedBox(width: 4),
+                            Icon(Icons.star, color: Colors.amber[600], size: 16), // Icon bintang
+                            const SizedBox(width: 4), // Spacer kecil
                             Text(
-                              game.reviewAverage,
+                              game.reviewAverage, // Rating persentase
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.amber[800],
+                                color: Colors.amber[800], // Warna teks
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 12), // Spacer antara badge dan text review count
                       Text(
-                        '${game.reviewCount} reviews',
+                        '${game.reviewCount} reviews', // Jumlah review
                         style: TextStyle(color: Colors.grey[600]),
                       ),
                     ],
@@ -133,47 +156,48 @@ class DetailPage extends StatelessWidget {
                   
                   const SizedBox(height: 20),
                   
-                  // Tags
+                  // Section untuk menampilkan tags game
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: 8, // Spacing horizontal antar tags
+                    runSpacing: 8, // Spacing vertical antar baris tags
                     children: game.tags.map((tag) {
+                      // Convert setiap tag menjadi Chip widget
                       return Chip(
                         label: Text(tag),
-                        backgroundColor: Colors.blue[50],
+                        backgroundColor: Colors.blue[50], // Background color chip
                       );
-                    }).toList(),
+                    }).toList(), // Convert list tags menjadi list widgets
                   ),
                   
                   const SizedBox(height: 20),
                   
-                  // About Section
+                  // Section tentang game
                   const Text(
-                    'About this game',
+                    'Tentang Film Ini', // Section title
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 8), // Spacer kecil
                   Text(
-                    game.about,
-                    style: const TextStyle(fontSize: 16, height: 1.5),
-                    textAlign: TextAlign.justify,
+                    game.about, // Deskripsi lengkap game
+                    style: const TextStyle(fontSize: 16, height: 1.5), // Line height untuk readability
+                    textAlign: TextAlign.justify, // Rata kiri-kanan
                   ),
                   
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 30), // Spacer besar sebelum button
                   
-                  // Store Button
+                  // Tombol untuk membuka store
                   SizedBox(
-                    width: double.infinity,
+                    width: double.infinity, // Full width button
                     child: ElevatedButton.icon(
-                      onPressed: () => _launchURL(game.linkStore),
-                      icon: const Icon(Icons.shopping_bag),
-                      label: const Text('View on Steam Store'),
+                      onPressed: () => _launchURL(game.linkStore), // Launch URL saat ditekan
+                      icon: const Icon(Icons.bookmark_add), // Icon shopping bag
+                      label: const Text('Go To Wikipedia'), // Text button
                       style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        backgroundColor: Colors.blue[800],
+                        padding: const EdgeInsets.symmetric(vertical: 16), // Padding vertikal
+                        backgroundColor: const Color.fromARGB(255, 255, 255, 255), // Warna background button
                       ),
                     ),
                   ),
